@@ -1,0 +1,52 @@
+name: Package Linux
+
+on:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang \
+            cmake \
+            curl \
+            dpkg-dev \
+            libgtk-3-dev \
+            libgstreamer1.0-dev \
+            gstreamer1.0-plugins-base \
+            gstreamer1.0-plugins-good \
+            gstreamer1.0-plugins-bad \
+            ninja-build \
+            pkg-config \
+            python3 \
+            python3-pip \
+            rpm
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Python dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Build packages
+        run: python3 manage.py package-all
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: ttsg-linux-packages
+          path: |
+            dist/*.deb
+            dist/*.rpm
+            dist/*.tar.gz

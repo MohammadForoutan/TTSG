@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=TTSG Flutter Reader
+Comment=Cross-platform text-to-speech reader
+Exec=/bin/sh -c "cd /home/mohammad/Workspaces/Test/TTSG && exec ./build/linux/x64/debug/bundle/ttsg"
+Path=/home/mohammad/Workspaces/Test/TTSG
+Icon=/home/mohammad/Workspaces/Test/TTSG/assets/ttsg-flutter.svg
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupNotify=true
+StartupWMClass=ttsg
