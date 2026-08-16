@@ -4,6 +4,10 @@ Flutter rewrite of the original Vala/GTK text-to-speech demo.
 
 The original project is preserved in `legacy/`.
 
+## Screenshot
+
+![TTSG reader showing Persian text highlighting](image.png)
+
 ## Features
 
 - Android and Linux desktop Flutter targets
